@@ -10,6 +10,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from custom_characters import add_custom_characters
 subprocess.run([sys.executable, str(ROOT / "tools/build_browser_data.py"), "--check"], check=True)
 notebook = json.loads((ROOT / "smash_bros_final_project.ipynb").read_text(encoding="utf-8"))
 functions = []
@@ -26,6 +28,7 @@ assert len(functions) == 2, "Expected one authoritative definition of each compa
 namespace = {"math": math, "pd": pd}
 exec(compile(ast.Module(body=functions, type_ignores=[]), "notebook_model", "exec"), namespace)
 stats = pd.read_csv(ROOT / "data/character_stats.csv")
+stats, _ = add_custom_characters(stats)
 names = sorted(stats["Character"].tolist())
 pairs = [[a, b, namespace["compare_characters"](a, b, stats)] for a in names for b in names]
 rosters = {a: namespace["compare_against_roster"](a, stats)[1] for a in names}

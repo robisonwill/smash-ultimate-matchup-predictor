@@ -3,6 +3,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const model=require('../core.js');require('../data.js');
 const baseline=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const rows=globalThis.SMASH_DATA,byName=new Map(rows.map(r=>[r.Character,r]));
+assert.equal(rows.at(-1).Character,'Lord Python','Custom character must be last in the dropdowns');
+assert.deepEqual(rows.slice(0,-1).map(r=>r.Character),rows.slice(0,-1).map(r=>r.Character).sort());
+const lord=byName.get('Lord Python');
+assert.equal(lord['Average DPS'],30);assert.equal(lord.Non_Attack_Score,1.5);
+assert.equal(model.againstRoster(lord,rows).summary.Wins,rows.length-1,'Lord Python must beat the entire original roster');
 for(const [a,b,expected] of baseline.pairs){
   const actual=model.compare(byName.get(a),byName.get(b));
   assert.equal(actual.Winner,expected.Winner,`${a} vs ${b}: winner`);

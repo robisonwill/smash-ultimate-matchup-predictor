@@ -5,9 +5,12 @@ import json
 import math
 import re
 import unicodedata
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from custom_characters import CUSTOM_CHARACTERS, character_order
 
 
 def key(text):
@@ -44,7 +47,14 @@ def build():
             raise ValueError(f"Invalid score: {name}")
         row["portrait"] = "Character_Images/" + images[key(aliases.get(name, name))]
         output.append(row)
-    output.sort(key=lambda r: r["Character"])
+    original_names = {row["Character"] for row in output}
+    for custom in CUSTOM_CHARACTERS:
+        if custom["Character"] in original_names:
+            raise ValueError(f"Custom character also appears in scraped data: {custom['Character']}")
+        if not (ROOT / custom["portrait"]).is_file():
+            raise ValueError(f"Missing custom portrait: {custom['Character']}")
+        output.append(dict(custom))
+    output.sort(key=lambda r: character_order(r["Character"]))
     return '/* Generated from the saved CSV files. Run python tools/build_browser_data.py to refresh. */\nglobalThis.SMASH_DATA = ' + json.dumps(output, ensure_ascii=False, indent=2) + ';\n'
 
 
