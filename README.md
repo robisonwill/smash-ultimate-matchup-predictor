@@ -2,9 +2,9 @@
 
 ## [▶ Run the presentation app](https://robisonwill.github.io/smash-ultimate-matchup-predictor/)
 
-Open the link, choose two characters, and click **Start Duel**. Use **Roster Analysis** to compare a character with the other 88 characters and download the results.
+Open the link, choose two characters, and click **Start Duel**. Use **Roster Analysis** to compare a character with the other 89 characters and download the results.
 
-The app bundles the group's saved data and all 89 character portraits. It never scrapes Ultimate Frame Data, starts a Python server, or installs packages during a presentation. The GitHub Pages interface runs the same matchup formula as the Python notebook in your browser. The Python Streamlit app is also included.
+The app bundles the group's saved data, 89 original portraits, and the custom Lord Python character and portrait. It never scrapes Ultimate Frame Data, starts a Python server, or installs packages during a presentation. The GitHub Pages interface runs the same matchup formula as the Python notebook in your browser. The Python Streamlit app is also included.
 
 ### Presentation backup
 
@@ -30,7 +30,8 @@ This loads the two CSVs in `data/` and local portraits. It does not scrape. To u
 | `data/character_stats.csv` | Saved offensive and non-attack scores for 89 characters |
 | `data/character_defense_scores.csv` | Saved survivability, mobility, defense, utility, and total non-attack scores |
 | `data/non_attack_stats.csv` | Supporting saved non-attack statistics |
-| `Character_Images/` | All 89 saved character portraits |
+| `Character_Images/` | 89 original portraits plus Lord Python with a matching dark-gray background |
+| `custom_characters.py` | Hardcoded Lord Python stats, Python table loading, and custom-character ordering |
 | `smash_presentation_app.py` | Group's generated Streamlit app using local CSVs |
 | `presentation.ipynb` | Notebook starting from saved data; safe to Run All |
 | `smash_bros_final_project.ipynb` | Full group notebook, including original scraping and scoring work; saved cell outputs cleared |
@@ -63,6 +64,10 @@ python tools/build_browser_data.py
 python tools/verify.py
 ```
 
-Verification requires pandas and Node.js. It checks all 7,921 ordered pairs (including self comparisons) against the Python functions extracted from the full notebook, each 88-opponent roster summary, score consistency, and portrait availability. GitHub Actions runs these checks on pushes and pull requests. GitHub Pages publishes the root of `main`.
+Verification requires pandas and Node.js. It checks all 8,100 ordered pairs (including self comparisons) against the Python functions extracted from the full notebook, each 89-opponent roster summary, score consistency, and portrait availability. GitHub Actions runs these checks on pushes and pull requests. GitHub Pages publishes the root of `main`.
 
 Team: Will Robison, Aaron Libby, Tate Larsen. Educational fan project. Character artwork and game names belong to their respective owners; no affiliation with Nintendo or the source website is implied.
+
+### Lord Python
+
+Lord Python is a custom presentation character, not scraped game data. He is appended last in each dropdown after the alphabetical original roster. His hardcoded stats are 30 average DPS, 2.204 normalized offensive power (using the original saved roster mean DPS), and 1.5 for survivability, mobility, defense, utility, and the overall non-attack score. These values give him a predicted advantage against all 89 original characters. The same matchup formula is used for everyone. The scraped CSVs and their normalization are unchanged.

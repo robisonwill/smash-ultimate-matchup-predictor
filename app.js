@@ -7,7 +7,7 @@
   if (!Array.isArray(rows) || rows.length<2 || !model) { $('data-status').textContent='Saved data failed to load. Reload the page.'; return; }
   const byName=new Map(rows.map(r=>[r.Character,r]));
   $('data-status').textContent=`${rows.length} characters · Saved data · No scraping`;
-  const card=r=>`<img class="portrait" src="${esc(r.portrait)}" alt="${esc(r.Character)} portrait"><h2>${esc(r.Character)}</h2><dl class="stats"><div><dt>Average DPS</dt><dd>${num(r['Average DPS'])}</dd></div><div><dt>Offensive power</dt><dd>${num(r.Offense_Score)}</dd></div><div><dt>Non-attack power</dt><dd>${num(r.Non_Attack_Score)}</dd></div></dl>`;
+  const card=r=>`<img class="portrait" src="${esc(r.portrait)}" alt="${esc(r.Character)} portrait"><h2>${esc(r.Character)}</h2>${r.Custom_Character?'<p class="legend">Custom character · Hardcoded stats</p>':''}<dl class="stats"><div><dt>Average DPS</dt><dd>${num(r['Average DPS'])}</dd></div><div><dt>Offensive power</dt><dd>${num(r.Offense_Score)}</dd></div><div><dt>Non-attack power</dt><dd>${num(r.Non_Attack_Score)}</dd></div></dl>`;
   for (const id of ['fighter-a','fighter-b','roster-character']) $(''+id).innerHTML=rows.map(r=>`<option>${esc(r.Character)}</option>`).join('');
   $('fighter-a').value='Mario';$('fighter-b').value='Luigi';$('roster-character').value='Mario';
   const selection=id=>byName.get($(id).value);

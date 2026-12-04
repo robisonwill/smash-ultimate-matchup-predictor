@@ -978,5 +978,17 @@ globalThis.SMASH_DATA = [
     "Defense_Score": 1.0449,
     "Utility_Score": 1.7988,
     "portrait": "Character_Images/Zero Suit Samus.webp"
+  },
+  {
+    "Character": "Lord Python",
+    "Average DPS": 30.0,
+    "Offense_Score": 2.204,
+    "Non_Attack_Score": 1.5,
+    "Survivability_Score": 1.5,
+    "Mobility_Score": 1.5,
+    "Defense_Score": 1.5,
+    "Utility_Score": 1.5,
+    "portrait": "Character_Images/Lord Python.png",
+    "Custom_Character": true
   }
 ];

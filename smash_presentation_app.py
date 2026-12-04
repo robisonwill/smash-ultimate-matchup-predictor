@@ -392,7 +392,9 @@ except (OSError, ValueError, KeyError) as error:
     st.error(str(error))
     st.stop()
 
-characters = sorted(character_stats_df["Character"].unique())
+from custom_characters import add_custom_characters, character_order
+character_stats_df, defense_df = add_custom_characters(character_stats_df, defense_df)
+characters = sorted(character_stats_df["Character"].unique(), key=character_order)
 if len(characters) < 2:
     st.error("At least two characters are required.")
     st.stop()
@@ -441,6 +443,8 @@ def show_character_info(display_area, character_name):
 
     # Show the character's name.
     display_area.subheader(character_name)
+    if character_name == "Lord Python":
+        display_area.caption("Custom character · Hardcoded presentation stats")
 
     # Show these stats if those columns exist in the spreadsheet.
     stats_to_display = [
