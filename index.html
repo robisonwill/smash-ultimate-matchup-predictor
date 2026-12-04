@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare Smash Ultimate characters using saved statistics from our Python group project. No scraping or installation required.">
+  <title>Smash Ultimate · Matchup Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script><script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><p class="eyebrow">ACC 525 · GROUP PROJECT</p><h1>Choose your matchup.</h1><p class="intro">Super Smash Bros. Ultimate character comparisons, powered by your saved offensive and non-attack statistics.</p><div class="status"><span></span><span id="data-status">Loading saved data…</span></div></div></header>
+<main class="wrap">
+  <nav aria-label="Analysis mode"><button id="duel-tab" class="tab active" aria-pressed="true">Character Duel</button><button id="roster-tab" class="tab" aria-pressed="false">Roster Analysis</button></nav>
+  <section id="duel-panel" aria-labelledby="duel-tab">
+    <div class="fighters"><article class="fighter red"><label for="fighter-a">PLAYER 1</label><select id="fighter-a"></select><div id="card-a"></div></article><div class="versus" aria-hidden="true">VS</div><article class="fighter blue"><label for="fighter-b">PLAYER 2</label><select id="fighter-b"></select><div id="card-b"></div></article></div>
+    <div class="actions"><button id="start-duel" class="primary">Start Duel <span aria-hidden="true">→</span></button><button id="swap" class="secondary">Swap characters</button></div>
+    <div id="duel-results" aria-live="polite"></div>
+  </section>
+  <section id="roster-panel" aria-labelledby="roster-tab" hidden>
+    <div class="roster-picker"><div><label for="roster-character">CHOOSE A CHARACTER</label><select id="roster-character"></select><button id="analyze-roster" class="primary">Analyze Roster <span aria-hidden="true">→</span></button></div><div id="roster-card"></div></div>
+    <div id="roster-results" aria-live="polite"></div>
+  </section>
+  <details><summary>How the model works</summary><p>We scraped attack and movement statistics from Ultimate Frame Data, cleaned and normalized them in Python, and saved the scores. This app loads those saved scores; it does not scrape the source website.</p><p>Effective offense = your offensive score ÷ your opponent’s non-attack score. Matchup advantage = your effective offense ÷ both effective offense values combined × 100. The non-attack score includes survivability, mobility, defense, and utility.</p><p>These percentages are model-based comparisons, not validated win probabilities. Player skill, stage, recovery, and specific interactions can change actual results. The snapshot’s original scrape date was not recorded.</p><p><a href="https://ultimateframedata.com/">Data source: Ultimate Frame Data</a> · <a href="data/character_stats.csv" download>Download saved scores</a> · <a href="https://github.com/robisonwill/smash-ultimate-matchup-predictor">View Python project on GitHub</a></p></details>
+</main>
+<footer class="wrap">Will Robison · Aaron Libby · Tate Larsen<br><small>Educational fan project. Character artwork belongs to its respective owners. Not affiliated with Nintendo.</small></footer>
+<noscript>This app needs JavaScript enabled. All character data is bundled with the project.</noscript>
+</body></html>
